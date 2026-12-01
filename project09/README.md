@@ -203,17 +203,91 @@ Forward-Backward
 * P(pi_i = k | x) = f_k(i) * b_k(i) / P(x)
 
 
-### Outputs
+## Outputs
+
+### 1. Hand-calculated test ("AT", example parameters)
+P("AT") was computed by hand by enumerating all four hidden paths:
+
+| Path | Calculation | Probability |
+|------|-------------|-------------|
+| E → E | 0.6 × 0.3 × 0.8 × 0.3 | 0.0432 |
+| E → I | 0.6 × 0.3 × 0.2 × 0.1 | 0.0036 |
+| I → E | 0.4 × 0.1 × 0.3 × 0.3 | 0.0036 |
+| I → I | 0.4 × 0.1 × 0.7 × 0.1 | 0.0028 |
+| **Total** | | **0.0532** |
+
+| Method | P("AT") |
+|--------|---------|
+| Hand calculation | 0.0532 |
+| brute_force_two_letters | 0.0532 |
+| forward | 0.05319999999999996 |
+| backward | 0.05319999999999998 |
+
+Individual table values also matched the hand calculation
+(alpha: 0.18, 0.0468, 0.0064; beta: 0.26, 0.16, and 1 in the last column).
+
+### 2. Forward and Backward agree
+| Sequence | Forward log P(x) | Backward log P(x) |
+|----------|------------------|-------------------|
+| "ATGCAA" | -8.623461496768254 | -8.623461496768252 |
+| "ATGCAA" × 200 (1,200 symbols) | -1697.6735794952065 | -1697.6735794951721 |
+
+The two methods agree to within floating-point rounding, but not exactly.
+On the 1,200-symbol sequence they differ by about 3e-11 in log space.
+Floating-point addition is not associative, and Forward and Backward add
+the same terms in different orders, so tests compare them with
+math.isclose rather than ==.
+
+On the 1,200-symbol sequence, P(x) ≈ e^-1697.67 ≈ 10^-737, below the smallest
+positive float (~10^-308). Without log-sum-exp this would have underflowed to 0.
+
+### 3. Posteriors (gamma)
+For "AT", the posterior at position 1 was E = 0.880, I = 0.120.
+E increased from its starting probability of 0.6 after seeing A and T,
+both of which Exon emits more often than Intron.
+
+Posteriors for every position of "ATGCAA":
+
+| Position | Symbol | P(E) | P(I) |
+|----------|--------|------|------|
+| 1 | A | 0.864 | 0.136 |
+| 2 | T | 0.836 | 0.164 |
+| 3 | G | 0.581 | 0.419 |
+| 4 | C | 0.581 | 0.419 |
+| 5 | A | 0.836 | 0.164 |
+| 6 | A | 0.864 | 0.136 |
+
+At every position, the posteriors summed to 1. Confidence in Exon drops at
+G and C, which Intron emits more often (0.4 vs 0.2), but stays above 0.5
+because of the surrounding A/T positions and Exon's high self-transition (0.8).
 
 
 ### Design decisions
 
 
-### Successes
-
+## Successes
+- Our Forward and Backward implementations gave the same sequence probability for every sequence we tested, within floating-point tolerance.
+- For the sequence "AT", both matched the value we calculated by hand and the value from our brute-force function that adds up all 4 possible hidden paths directly. The individual values in both tables also matched our hand calculations. 
+- Working in log space with log-sum-exp kept both algorithms stable on long sequences. On a 1,200-symbol sequence, the probability (about 10^-737) is too small for a regular float, but both methods still returned a valid log probability instead of -inf.
+- The posterior probabilities summed to 1 at every position, checking all 3 algorithms
+- We were able to reuse the HMMSetup class from Project 08 because we created it in a way that it could be added to in future projects, and we added log_sum_exp and check_sequence functions to it
+- We were all able to independently write the pseudocode and implementation for this project 
 
 ### Struggles
+- The Backward p(x) formula in the instructions was missing the first probability and first emission, which we realized after working through the hand calculation
+- The group switched to alpha/beta notation halfway through the project, so we had to go through and update the functions and tests
+- Communication was more limited than usual because everyone was busy over break, but instead of dividing the work, each of us wrote our own implementation and then reviewed everyone else's
 
 
 # Personal Reflections
+## Group Leader: Katelyn
+I went home to visit my family over break, so I had less time for this project than usual. Our group decided that each of us would write our own implementation and review each other's before combining them for the final notebook. We had set up the Project 08 code so that new algorithms could be added as mixin classes, so I could add a ForwardBackwardMixin without changing the existing structure. That meant we didn't have the problem from Project 08 of having to build the base code from scratch. Forward is also very close to Viterbi, since the main change is replacing the max with a sum, so writing its pseudocode and implementation went quickly.
 
+## Other Member:
+
+## Other Member
+
+
+# References:
+## AI Usage:
+Katelyn - I used Claude (Anthropic) throughout this project. I used it to walk me through the algorithms using the ("AT") example with the example parameters while doing parts of the hand calculation myself. It helped me write the pseudocode from the steps of the algorithm and our group's Project 08 Viterbi pseudocode, and I wrote the code for each method. Claude pointed out errors and explained how to fix them. Claude also suggested moving the sequence checks from viterbi() into a shared check_sequence() method as well as adding log_sum_exp to HMMSetup. Claude wrote the test cells to check our results and compare them to the hand calculations and helped me merge multiple group members' pull requests at the same time. Finally, Claude drafted the Outputs section and helped me edit the Successes and Struggles sections.
