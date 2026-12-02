@@ -197,7 +197,7 @@ Forward:
 Backward:
 * Initialization: $\beta(i)$ = 1
 * Recursion: $\beta(i)$ = $\sum(a_{ij} * b_j(o_{t+1}) * \beta_{t+1}(j))$
-* Termination: $P(O|lambda) = $\sum$($\pi_i$ * b_i(o_1) * $\beta_1$(i))
+* Termination: $P(O|\lambda)$ = $\sum$($\pi_i$ * b_i(o_1) * $\beta_1$(i))
 
 Forward-Backward
 * $P(\pi_i = k | x)$ = $f_k(i) * b_k(i) / P(x)$
