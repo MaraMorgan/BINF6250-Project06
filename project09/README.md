@@ -171,14 +171,14 @@ for each state:
     beta_table[L-1][state] = 0.0   (log of 1, nothing left to observe)
         
 positions L-2 down to 0: Recursion
-    for each position i from L-2 down to 0:
-        next_symbol = sequence[i+1]
-            for each current state:
-                terms = empty list
-                for each next state:
-                    append log_trans[current][next] + log_emit[next][next_symbol]
-                              + beta_table[i+1][next] to terms
-                beta_table[i][current] = log_sum_exp(terms)
+for each position i from L-2 down to 0:
+    next_symbol = sequence[i+1]
+        for each current state:
+            terms = empty list
+            for each next state:
+                append log_trans[current][next] + log_emit[next][next_symbol]
+                          + beta_table[i+1][next] to terms
+            beta_table[i][current] = log_sum_exp(terms)
         
 Termination:
 log_px = log_sum_exp of (log_init[state] + log_emit[state][sequence[0]] + beta_table[0][state]) for each state
@@ -281,6 +281,8 @@ because of the surrounding A/T positions and Exon's high self-transition (0.8).
 
 
 ### Design decisions
+- We created a function in HMMSetup for the log-sum-exp conversion instead of doing it individually in each function that needed it.
+- Our data structures continued the nested dictionary format that Viterbi used
 
 
 ## Successes
@@ -294,7 +296,7 @@ because of the surrounding A/T positions and Exon's high self-transition (0.8).
 ### Struggles
 - The Backward p(x) formula in the instructions was missing the first probability and first emission, which we realized after working through the hand calculation
 - The group switched to alpha/beta notation halfway through the project, so we had to go through and update the functions and tests
-- Communication was more limited than usual because everyone was busy over break, but instead of dividing the work, each of us wrote our own implementation and then reviewed everyone else's
+- Communication was more limited than usual because everyone was busy over break, but instead of dividing the work, each of us wrote our own implementation and then reviewed everyone else's, and all of our implementations were extremely similar, so a success for this is that creating the final implementation was very smooth. 
 
 
 # Personal Reflections
@@ -303,9 +305,11 @@ I went home to visit my family over break, so I had less time for this project t
 
 ## Other Member:
 
-## Other Member
+## Other Member: Mara
+Despite being busy with the holiday break and having less time than usual, this project was way easier to me than the Viterbi implementation. With no traceback, and therefore no pointers to maintain, the only real challenge was maintaining the correct indices for the calculations, but the overall logic for each algorithm was very straightforward. I also found it interesting that since Katelyn, Trivedi, and I have worked together a lot this semester, our individual implementations were actually nearly the same since we're all on the same page. I think that Project08 did a lot of the heavy lifting for this project with the setup, and the way that we did that meant that we didn't have to change anything from Viterbi setup to do this one. 
 
 
 # References:
 ## AI Usage:
 Katelyn - I used Claude (Anthropic) throughout this project. I used it to walk me through the algorithms using the ("AT") example with the example parameters while doing parts of the hand calculation myself. It helped me write the pseudocode from the steps of the algorithm and our group's Project 08 Viterbi pseudocode, and I wrote the code for each method. Claude pointed out errors and explained how to fix them. Claude also suggested moving the sequence checks from viterbi() into a shared check_sequence() method as well as adding log_sum_exp to HMMSetup. Claude wrote the test cells to check our results and compare them to the hand calculations and helped me merge multiple group members' pull requests at the same time. Finally, Claude drafted the Outputs section and helped me edit the Successes and Struggles sections.
+Mara - I used ChatGPT (OpenAI) to debug some indexing errors when I started the first algorithm. 
