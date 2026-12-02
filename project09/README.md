@@ -176,15 +176,15 @@ Call forward_algorithm and backward_algorithm to get the total probabilities and
 check that the total probabilities for the forward and backward algorithms are equal (approx)
 
 using math.isclose, if total probability forward  ~ total probability backward
-    total probabiity
+    total probability
 else raise exception
 
 initialize final score table
 
-for the legth of the sequence
+for the length of the sequence
     for each state
-        calculate bayes theorem in log space and then exponentiate to get the confidence 
-        put values intot he final score table
+        calculate Bayes theorem in log space and then exponentiate to get the confidence 
+        put values into the final score table
             
 ```
 
