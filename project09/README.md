@@ -180,7 +180,7 @@ positions L-2 down to 0: Recursion
                               + beta_table[i+1][next] to terms
                 beta_table[i][current] = log_sum_exp(terms)
         
-termination:
+Termination:
 log_px = log_sum_exp of (log_init[state] + log_emit[state][sequence[0]] + beta_table[0][state]) for each state
 return {"beta": beta_table, "log_probability": log_px}
 
