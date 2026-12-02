@@ -188,15 +188,12 @@ return {"beta": beta_table, "log_probability": log_px}
 
 ```
 forward_backward
-# Bayes Theorem, log space: 
-# $P(\pi_i = k | x)$ = $f_k(i) + b_k(i)$ - P(x)
-
 forward_result = forward(sequence)
 backward_result = backward(sequence)
 alpha_table = forward_result["alpha"]
 beta_table = backward_result["beta"]
 log_px = forward_result["log_probability"]
-        #
+        
 posteriors = empty list (one dictionary per position)
 for each position i:
     column = empty dictionary
