@@ -313,11 +313,15 @@ https://github.com/Trivsss73/BINF6250_08/blob/Trivedi_project10/project10/projec
 
 - comparing pseudocounts of 0.001 and 1 gave us a concrete example of one of the assignment questions: with a pseudocount of 1, the log-likelihood decreased slightly, because pseudocounts change what each M-step maximizes
 
+- Having worked together across multiple projects prior to Project08-10, we all understand each others coding process and are able to effectively read each other's code, understand design choices, and explain points of confusion even with the different implementations. We work together very well, which has made the HMM algorithms a great learning experience
+  
+
 ### Struggles
 - telling gamma and xi apart and understanding which count tables need which (initial and emission come from gamma because each is about one position, while transition counts need xi since they're about 2 neighboring conditions)
 - indentation and nesting: loops placed inside other loops by mistake silently multiplied the counts with no error message; sum checks caught this problem
 - implementations stored values differently (plain vs log, dicts vs arrays) so pieces couldn't be swapped between versions directly
 - pseudocount and stopping rule interacted with pseudocount of 1
+- Time constraints on each member made regular meetings difficult, and is likely why our implementations diverged when our previous algorithms stayed relatively consistent throughout.  
 
 
 ### Personal Reflections
@@ -328,7 +332,9 @@ This project was trickier to understand than Forward-Backward, mostly because of
 
 
 #### Other Member: Mara
+This project was definitely harder than Viterbi or Forward-Backward, but it did clear up my prior confusion about where the labels and probabilities actually came from. It was also harder since we only had one week, unlike having two weeks for Forward-Backward, which I found much easier. The lecture notes and provided materials made the concepts clearer for me, but I still found it difficult to translate to code, even after writing pseudocode. I did find using the Greek letters to be more intuitive, despite Marcus' warnings, as that was how the primer defined things. I found that reading my teammates implementations to be very interesting because there are multiple ways to achieve similar results, and just because I elected to do it one way doesn't mean it's the only way. A full dict implementation seemed harder to do when I started planning and was deciding between dict and NumPy conversion, but reading through Trivedi's, it seems that either way is fine. Katelyn's code was most similar to mine, except how we used pseudocounts and probability retrieving from Forward-Backward, but they were able to be combined after some modifications.  
 
 
 ### AI Usage:
 Katelyn: I used Claude (Anthropic) throughout this project to understand the algorithm by explaining Baum-Welch step by step with worked examples, had it ask questions to walk me through writing the pseudocode and code for each section, reviewed what I wrote to point out errors, and had it give me parts of code I was stuck on, such as the log-xi line and corrected loop structure in the E-step and the dictionary updates in the M-step. I also had it help me understand differences between my teammates' work, create potential test cells, and help me interpret the results. Finally, I used it to help me clean up line comments and pseudocode for the final README and notebook and draft README sections on formulas, outputs and design decisions, as well as to help me edit successes, struggles, and my reflection for clarity and grammar.
+Mara: I used ChatGPT (OpenAI) throughout this project by describing my interpretation of steps 0-6 outlined in lecture and inputting my pseudocode and having it point out where I was mixing things up. After refining my pseudocode and starting to code, I would periodically check if I was on the right track, and implementing some checks to see if I had errors. No code was copy-pasted. Prompt: "Implementation of Baum Welch based on previous Forward-Backward algorithm for HMM training using NumPy" 
