@@ -24,14 +24,14 @@ python 3.12
 #### Formulas and Definitions [5]
 A profile HMM is a 5-tuple $\Lambda$ = (S, $\sum$, $\pi$, $A, E$)
 * S: Hidden states organized as columns
-  * S = {Begin} $\cup$ {$M_i, I_i, D_i: i$ $\in$ {1, ..., L}} $\cup$ {End}
+  * S = {Begin} $\cup$ {$M_i$, $I_i$, $D_i$: $i$ $\in$ {1, ..., L}} $\cup$ {End}
 * $\sum$: Observation Alphabet 
   * possible emissions
   * 20 amino acid residues
 * $\pi$: Initial probabilities
   * Generally, $\pi$(Begin) = 1
 * $A$: Transition probabilities
-  * $A(s, s') = P(s --> s')$
+  * $A(s, s') = P(s $\rightarrow$ s')$
   * Constraint: $\sum_{s'}A(s, s') = 1$ for all s
 * $E$: Emission probabilities
   * $E$(s, $\sigma$) = P(emit $\sigma$ | s) 
@@ -41,7 +41,7 @@ A profile HMM is a 5-tuple $\Lambda$ = (S, $\sum$, $\pi$, $A, E$)
 A profile HMM uses:
 
 The Viterbi algorithm to find the most probable hidden state path
-* $\pi^*$ = $argmax_\pi$P($\pi$, $O|\Lambda)$
+* $\pi^*$ = $argmax_{\pi}$ P ($\pi$, $O|\Lambda)$
   * See project 08 for a formal description
 
 The Forward algorithm, optionally, to compute the total likelihood over all paths
