@@ -5,7 +5,9 @@ However, for more complex HMMs, there is a different maximum likelihood algorith
 
 A profile here means a “description of the consensus of an MSA,” with states including “Match,” “Insert,” and “Delete.” Note that a match state means that there is a residue at that position for every aligned sequence, not that they are all the same residue [3]. Insert and delete states allow for residue insertion between columns or a deletion in the consensus residue, respectively. Additionally, there is usually a “Begin” and “End” state, which may be silent, to give an entry and exit point to the path [4]. 
 
-In standard alignment scoring, gap penalties are generally affine, meaning there is a large penalty for starting the gap and smaller penalties for each subsequent gap, and these are uniform. In a profile HMM, transitioning from match to insert costs the log score of transitioning states with an additional log score for each subsequent insert and then transitioning out of the insert state, whose scores are learned probabilistically through counts and normalization. Additionally, insert residues have emission probabilities based on background frequencies, and because they are position-specific, they also account for accessible regions within a protein’s secondary structure [1]. 
+In standard alignment scoring, gap penalties are generally affine, meaning there is a large penalty for starting the gap and smaller penalties for each subsequent gap, and each affine gap penalty is uniform throughout the sequence. In a profile HMM, transitioning from match to insert costs the log score of transitioning states, with an additional log score for each subsequent insert and then transitioning out of the insert state, whose scores are learned probabilistically through counts and normalization. Additionally, insert residues have emission probabilities based on background frequencies, and because they are position-specific, they also account for accessible regions within a protein’s secondary structure [1]. 
+
+In this project, we are implementing a Profile HMM on an aligned FASTA file for amino acids to generate the most likely path through the hidden states, basing our code off of some provided resourced, including a Python file, `HMM.py` , loose pseudocode, and some FASTA files. 
 
 
 
@@ -96,7 +98,7 @@ Baum-Welch algorithm to iteratively maximize $P(O|\Lambda)$
 
 
 #### Other Member: Mara
-
+I read into Profile HMMs and put together the background cell in the notebook for us to have a quick reference using the provided resources in the module. I felt that I had a reasonable understanding of how the model works in theory, yet this project was very difficult for me to implement in the allotted time. Our group has historically done separate implementations on our own and then come together to combine them into a final version, but due to my time constraints with work and my other classes, I was unable to get as far as my group mates in my own implementation. Because Marcus had told us that documentation was more important in this project than completing it, I researched the theory behind it and put together a more in-depth background such that others with no knowledge of profile HMMs may follow along, and worked with my group members to document the working version. 
 
 
 ### References
