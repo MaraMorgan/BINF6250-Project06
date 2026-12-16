@@ -77,6 +77,8 @@ Baum-Welch algorithm to iteratively maximize $P(O|\Lambda)$
 ### Design Decisions
 * See Notebook's markdown cell for additional considerations including:
   * pseudocount
+  * gap fraction $\theta$
+  * Allowed state transitions 
 
 ### Successes
 
