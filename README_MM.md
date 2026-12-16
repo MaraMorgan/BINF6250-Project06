@@ -50,7 +50,7 @@ The Forward algorithm, optionally, to compute the total likelihood over all path
 
 Baum-Welch algorithm to iteratively maximize $P(O|\Lambda)$
 * Convergence towards a local maximum
-* Training sequences ${O^{(k)}}^{K}_{k=1}$
+* Training sequences $\{O^{(k)}\}^{K}_{k=1}$
   * See project 10 for a formal description 
 
 
