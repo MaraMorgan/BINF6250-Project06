@@ -31,7 +31,7 @@ A profile HMM is a 5-tuple $\Lambda$ = (S, $\sum$, $\pi$, $A, E$)
 * $\pi$: Initial probabilities
   * Generally, $\pi$(Begin) = 1
 * $A$: Transition probabilities
-  * $A(s, s')$ = $P(s $\rightarrow$ s')$
+  * $A(s, s') = P(s \rightarrow s')$
   * Constraint: $\sum_{s'}A(s, s') = 1$ for all s
 * $E$: Emission probabilities
   * $E$(s, $\sigma$) = P(emit $\sigma$ | s) 
@@ -50,7 +50,7 @@ The Forward algorithm, optionally, to compute the total likelihood over all path
 
 Baum-Welch algorithm to iteratively maximize $P(O|\Lambda)$
 * Convergence towards a local maximum
-* Training sequences { $O^{(k)}$ } $^{K}_{k=1}$
+* Training sequences {$ O^{(k)} $} $^{K}_{k=1}$
   * See project 10 for a formal description 
 
 
